@@ -1,0 +1,22 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+    <application android:name=".ConsoleApp" android:label="${consoleLabel}" android:theme="@android:style/Theme.Material.NoActionBar"
+        android:icon="@drawable/ic_f50" android:allowBackup="false" android:networkSecurityConfig="@xml/network_security">
+        <activity android:name=".MainActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".LuciActivity" android:process=":luci" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden" />
+        <activity android:name=".ClashActivity" android:process=":clash" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden" />
+        <activity android:name=".FilesActivity" android:process=":files" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden" />
+        <activity android:name=".StockActivity" android:process=":stock" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden" />
+        <activity android:name=".ToolsActivity" android:process=":tools" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden" />
+    </application>
+</manifest>
