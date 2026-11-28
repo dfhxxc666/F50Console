@@ -22,8 +22,8 @@ class ConsoleTest {
         assertEquals("http://192.168.0.1:2333/", Entry.TOOLS.url)
     }
 
-    @Test fun onlyProxyDashboardsPreferExternalBrowser() {
-        assertEquals(setOf(Entry.ZASH, Entry.META), Entry.entries.filter { it.preferBrowser }.toSet())
+    @Test fun onlyProxyDashboardsOfferBrowserShortcutOnHome() {
+        assertEquals(setOf(Entry.ZASH, Entry.META), Entry.entries.filter { it.supportsExternalBrowser }.toSet())
     }
 
     @Test fun serviceRequiresExactOrigin() {

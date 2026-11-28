@@ -11,8 +11,8 @@ android {
         applicationId = "dev.f50.console"
         minSdk = 29
         targetSdk = 37
-        versionCode = 16
-        versionName = "1.0.1"
+        versionCode = 17
+        versionName = "1.0.2"
         manifestPlaceholders["consoleLabel"] = "F50 控制台"
     }
     flavorDimensions += "edition"

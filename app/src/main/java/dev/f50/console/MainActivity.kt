@@ -163,7 +163,7 @@ class MainActivity : ComponentActivity() {
     private var metaSetupVisible by mutableStateOf(false)
     private var statusJob: Job? = null
     private var pendingEntry: Entry? = null
-    private var pendingEmbedded = false
+    private var pendingExternalBrowser = false
     private var pendingPanelSetup = false
     private var pendingPermission = false
     private val logs by lazy { FaultController(this) }
@@ -171,7 +171,7 @@ class MainActivity : ComponentActivity() {
         pendingPermission = false
         val entry = pendingEntry
         pendingEntry = null
-        if (granted && entry != null) open(entry, pendingEmbedded, pendingPanelSetup)
+        if (granted && entry != null) open(entry, pendingExternalBrowser, pendingPanelSetup)
         else refresh()
     }
     private val callback = object : ConnectivityManager.NetworkCallback() {
@@ -255,10 +255,10 @@ class MainActivity : ComponentActivity() {
         Entry.entries.find { it.name == name }?.let(::open)
     }
 
-    private fun requestLan(entry: Entry?, embedded: Boolean = false, panelSetup: Boolean = false) {
+    private fun requestLan(entry: Entry?, externalBrowser: Boolean = false, panelSetup: Boolean = false) {
         if (!needsLanPermission(this) || pendingPermission) return
         pendingEntry = entry
-        pendingEmbedded = embedded
+        pendingExternalBrowser = externalBrowser
         pendingPanelSetup = panelSetup
         pendingPermission = true
         lan.launch(LAN_PERMISSION)
@@ -284,21 +284,21 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun open(entry: Entry, embedded: Boolean = false, panelSetup: Boolean = false) {
+    private fun open(entry: Entry, externalBrowser: Boolean = false, panelSetup: Boolean = false) {
         if (entry == Entry.LOG) {
             logVisible = true
             logs.refresh()
             return
         }
-        if (!EXPERIMENTAL_GLASS && !embedded && entry == Entry.META && !prefs.getBoolean("meta_setup_shown", false)) {
+        if (!EXPERIMENTAL_GLASS && externalBrowser && entry == Entry.META && !prefs.getBoolean("meta_setup_shown", false)) {
             metaSetupVisible = true
             return
         }
-        if (!embedded && entry.preferBrowser && entry.service?.let { openBrowser(this, it, entry.url, theme) } == true) {
+        if (externalBrowser && entry.supportsExternalBrowser && entry.service?.let { openBrowser(this, it, entry.url, theme) } == true) {
             return
         }
         if (needsLanPermission(this)) {
-            requestLan(entry, embedded, panelSetup)
+            requestLan(entry, externalBrowser, panelSetup)
             return
         }
         val screen = when (entry.service) {
@@ -325,7 +325,7 @@ class MainActivity : ComponentActivity() {
                 .setPrimaryClip(ClipData.newPlainText("F50 控制器", Service.CLASH.origin))
             val setup = Entry.META.panelSetupUrl ?: Entry.META.url
             if (!EXPERIMENTAL_GLASS && openBrowser(this, Service.CLASH, setup, theme)) return
-            open(Entry.META, embedded = true, panelSetup = true)
+            open(Entry.META, panelSetup = true)
         } else open(Entry.META)
     }
 
@@ -585,9 +585,9 @@ class MainActivity : ComponentActivity() {
                             menu = false
                             metaSetupVisible = true
                         })
-                        if (entry.preferBrowser) DropdownMenuItem(text = { Text("用内嵌页面打开") }, onClick = {
+                        if (entry.supportsExternalBrowser) DropdownMenuItem(text = { Text("在浏览器打开") }, onClick = {
                             menu = false
-                            open(entry, embedded = true)
+                            open(entry, externalBrowser = true)
                         })
                         DropdownMenuItem(text = { Text("添加到桌面") }, onClick = { menu = false; pin(entry) })
                     }

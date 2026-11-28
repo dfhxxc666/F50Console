@@ -66,7 +66,7 @@ enum class Entry(val title: String, val caption: String, val service: Service?, 
     TOOLS("UFI 工具箱", "192.168.0.1:2333", Service.TOOLS, "/");
 
     val url get() = service?.origin.orEmpty() + path
-    val preferBrowser get() = service == Service.CLASH
+    val supportsExternalBrowser get() = service == Service.CLASH
 
     val panelSetupUrl: String?
         get() = when (this) {
